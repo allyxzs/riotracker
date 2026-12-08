@@ -14,6 +14,22 @@
 
 **Limites da versão:** o mapa é ilustrativo, sem ruas nem precisão cartográfica; coordenadas são informadas pela pessoa (o botão preenche apenas o ponto aproximado da praia). Não há acesso automático ao GPS, câmera ao vivo ou reconhecimento de resíduos por IA. O app não valida a imagem, a retirada efetiva do lixo ou a entrega para reciclagem. Não existe placar comunitário nem sincronização entre computadores. Não apresente os pontos como prêmio resgatável ou indicador auditado de impacto ambiental.
 
+## Interface em ação
+
+Capturas da versão Linux executada sob um servidor gráfico virtual. Os três registros exibidos são **dados ilustrativos**, criados apenas para mostrar a interface.
+
+![Animação das abas Panorama, Novo registro e Histórico do RioTracker](docs/media/navegacao.gif)
+
+| Panorama das praias e estatísticas | Formulário de novo registro |
+| --- | --- |
+| ![Janela do Panorama com mapa esquemático e indicadores](docs/media/panorama.png) | ![Janela de novo registro com praia, resíduo, ação e localização](docs/media/novo-registro.png) |
+
+**Histórico e filtro por praia**
+
+![Janela do histórico de registros do RioTracker](docs/media/historico.png)
+
+As imagens são geradas pelo script `scripts/capture_readme.py`, a partir da interface real em Tkinter; o workflow `capture-readme.yml` disponibiliza novas capturas como artefato quando a interface mudar.
+
 ## Executar
 
 Instale Python **3.10+** com suporte a Tkinter. Na pasta do projeto:

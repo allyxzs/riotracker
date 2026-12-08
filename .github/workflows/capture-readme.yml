@@ -1,0 +1,32 @@
+name: Capture README media
+
+on:
+  push:
+    paths:
+      - 'scripts/capture_readme.py'
+      - '.github/workflows/capture-readme.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install X11 and image capture support
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y xvfb
+          python -m pip install pillow
+      - name: Run application and capture windows
+        run: xvfb-run -a -s '-screen 0 1280x800x24' python -m scripts.capture_readme
+      - uses: actions/upload-artifact@v4
+        with:
+          name: RioTracker-README-media
+          path: docs/media/
+          if-no-files-found: error
